@@ -1,0 +1,77 @@
+/* Colores BiciRuta (mismos que en la UT3). Ratios comprobadas:
+   #333 sobre #fff 12,6:1 · #F4EAD8 sobre #152A1D 12,75:1 · #152A1D sobre #E6945A 6,34:1
+   #B3261E (error) sobre #fff 6,5:1 · #1E6B34 (correcto) sobre #fff 6,6:1 */
+:root {
+  --verde: #152A1D;
+  --crema: #F4EAD8;
+  --naranja: #E6945A;
+  --texto: #333333;
+  --error: #B3261E;
+  --ok: #1E6B34;
+}
+
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; color: var(--texto); background: #fff; line-height: 1.5; }
+
+/* Foco siempre visible */
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+.cabecera :focus-visible, .saltar:focus-visible { outline-color: var(--naranja); }
+main:focus { outline: none; }
+
+.saltar { position: absolute; left: 8px; top: -100px; z-index: 10; background: var(--verde); color: var(--crema); padding: 8px 16px; font-weight: bold; }
+.saltar:focus { top: 8px; }
+
+/* Cabecera con el buscador (formulario GET) */
+.cabecera { background: var(--verde); color: var(--crema); padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cabecera img { display: block; }
+.buscador { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.buscador label { font-weight: bold; }
+.buscador input { padding: 6px 8px; border: 2px solid var(--crema); font: inherit; min-width: 0; }
+
+/* Contenido */
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 32px; margin: 8px 0; }
+
+/* Grupos del formulario */
+fieldset { border: 2px solid var(--verde); border-radius: 6px; padding: 12px 16px; margin: 0 0 20px; }
+legend { font-weight: bold; font-size: 18px; padding: 0 6px; }
+fieldset:disabled { opacity: 0.55; }
+
+.campo { margin-bottom: 14px; }
+.campo label { display: block; font-weight: bold; margin-bottom: 4px; }
+.campo input:not([type="file"]), .campo select, .campo textarea {
+  width: 100%; padding: 8px; font: inherit; border: 2px solid #767676; border-radius: 4px; background: #fff; color: var(--texto);
+}
+textarea { resize: vertical; }
+
+.opcion { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.opcion input { width: 20px; height: 20px; margin: 0; accent-color: var(--verde); }
+.opcion-destacada { background: var(--crema); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+
+.ayuda, .contador { font-size: 14px; margin: 4px 0 0; }
+.contador { text-align: right; }
+
+/* Validación: solo DESPUÉS de que el usuario haya interactuado con el campo */
+input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: var(--error); border-width: 3px; }
+input:user-valid, select:user-valid, textarea:user-valid { border-color: var(--ok); }
+.opcion input:user-invalid { outline: 2px solid var(--error); outline-offset: 2px; }
+.opcion:has(input:user-invalid) label { color: var(--error); }
+
+/* Honeypot: fuera de la vista, pero sin display:none para que los bots lo vean */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Botones */
+button { background: var(--naranja); color: var(--verde); border: 2px solid var(--verde); padding: 8px 16px; font: inherit; font-weight: bold; cursor: pointer; border-radius: 4px; }
+button:hover { background: var(--verde); color: var(--crema); }
+.cabecera button { border-color: var(--crema); }
+form#form-cita > button { margin-top: 12px; font-size: 18px; padding: 10px 24px; }
+
+.pie { background: var(--verde); color: var(--crema); padding: 12px 16px; font-size: 14px; margin-top: 24px; }
+.pie p { margin: 0; }
+
+/* Móvil: el buscador ocupa toda la fila */
+@media (max-width: 600px) {
+  .buscador { width: 100%; }
+  .buscador input { flex: 1; }
+  h1 { font-size: 26px; }
+}

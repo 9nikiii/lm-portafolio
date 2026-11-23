@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Formulario de alta de usuario en la red informática del centro." />
+    <title>Alta en la red del centro</title>
+    <link rel="stylesheet" href="css/alta.css" />
+    <script src="js/alta.js" defer></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <p class="marca">IES · Departamento de Informática</p>
+    </header>
+
+    <main>
+      <h1>Alta de usuario en la red del centro</h1>
+      <p>Rellena el formulario para obtener tu cuenta en los equipos, la wifi y la plataforma del centro. Los campos con <span aria-hidden="true">*</span> son obligatorios.</p>
+
+      <!-- MÉTODO DE ENVÍO: POST.
+           1) Envía datos personales (NIA, fecha de nacimiento, correo) y una contraseña:
+              con GET quedarían en la URL, en el historial del navegador, en los
+              registros del servidor y de los proxies, y en la cabecera Referer.
+           2) La petición CREA una cuenta en el servidor (no es una consulta): con POST
+              el navegador avisa antes de reenviarla si se recarga la página.
+           3) POST no tiene el límite de tamaño de la URL (las observaciones pueden ser largas).
+           POST no cifra: en producción la página y el action tienen que ir por HTTPS,
+           y el servidor debe volver a validar todo lo que valida el navegador. -->
+      <form id="form-alta" action="https://httpbin.org/post" method="post">
+
+        <fieldset>
+          <legend>Datos personales</legend>
+
+          <div class="campo">
+            <label for="nombre">Nombre y apellidos <span aria-hidden="true">*</span></label>
+            <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="80" autocomplete="name" />
+          </div>
+
+          <div class="campo">
+            <label for="nia">NIA (número de identificación del alumnado) <span aria-hidden="true">*</span></label>
+            <input type="text" id="nia" name="nia" required pattern="[0-9]{8}" inputmode="numeric" maxlength="8"
+                   title="El NIA son exactamente 8 cifras" aria-describedby="ayuda-nia" />
+            <p class="ayuda" id="ayuda-nia">8 cifras. Lo tienes en tu carné o en la matrícula.</p>
+          </div>
+
+          <div class="campo">
+            <label for="nacimiento">Fecha de nacimiento <span aria-hidden="true">*</span></label>
+            <input type="date" id="nacimiento" name="nacimiento" required min="1940-01-01" aria-describedby="ayuda-nacimiento" />
+            <p class="ayuda" id="ayuda-nacimiento">Debes tener al menos 16 años.</p>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo personal <span aria-hidden="true">*</span></label>
+            <input type="email" id="correo" name="correo" required autocomplete="email" aria-describedby="ayuda-correo" />
+            <p class="ayuda" id="ayuda-correo">Para recuperar la contraseña. Ej.: nombre@ejemplo.com</p>
+          </div>
+
+          <div class="campo">
+            <label for="movil">Teléfono móvil</label>
+            <input type="tel" id="movil" name="movil" pattern="[67][0-9]{8}" maxlength="9" autocomplete="tel-national"
+                   title="9 cifras empezando por 6 o 7" aria-describedby="ayuda-movil" />
+            <p class="ayuda" id="ayuda-movil">Opcional. 9 cifras empezando por 6 o 7.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Estudios</legend>
+
+          <div class="campo">
+            <label for="ciclo">Ciclo <span aria-hidden="true">*</span></label>
+            <select id="ciclo" name="ciclo" required>
+              <option value="">— Elige tu ciclo —</option>
+              <option value="smr">SMR · Sistemas Microinformáticos y Redes</option>
+              <option value="asir">ASIR · Administración de Sistemas Informáticos en Red</option>
+              <option value="daw">DAW · Desarrollo de Aplicaciones Web</option>
+              <option value="dam">DAM · Desarrollo de Aplicaciones Multiplataforma</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="curso">Curso <span aria-hidden="true">*</span></label>
+            <input type="number" id="curso" name="curso" required min="1" max="2" step="1" inputmode="numeric" />
+          </div>
+
+          <fieldset class="grupo">
+            <legend>Turno <span aria-hidden="true">*</span></legend>
+            <div class="opcion">
+              <input type="radio" id="turno-manana" name="turno" value="manana" required />
+              <label for="turno-manana">Mañana</label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="turno-tarde" name="turno" value="tarde" />
+              <label for="turno-tarde">Tarde</label>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cuenta de red</legend>
+
+          <div class="campo">
+            <label for="usuario">Nombre de usuario <span aria-hidden="true">*</span></label>
+            <input type="text" id="usuario" name="usuario" required pattern="[a-z][a-z0-9.]{3,15}"
+                   title="De 4 a 16 caracteres: minúsculas, números y puntos; empieza por una letra"
+                   maxlength="16" autocomplete="username" aria-describedby="ayuda-usuario" />
+            <p class="ayuda" id="ayuda-usuario">De 4 a 16 caracteres: minúsculas, números y puntos. Empieza por una letra (ej.: lucia.gomez).</p>
+          </div>
+
+          <div class="campo">
+            <label for="clave">Contraseña <span aria-hidden="true">*</span></label>
+            <input type="password" id="clave" name="clave" required minlength="10"
+                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{10,}"
+                   title="Mínimo 10 caracteres con mayúsculas, minúsculas y números"
+                   autocomplete="new-password" aria-describedby="ayuda-clave" />
+            <p class="ayuda" id="ayuda-clave">Mínimo 10 caracteres, con mayúsculas, minúsculas y números.</p>
+          </div>
+
+          <div class="campo">
+            <label for="clave2">Repite la contraseña <span aria-hidden="true">*</span></label>
+            <input type="password" id="clave2" name="clave2" required autocomplete="new-password" />
+          </div>
+
+          <div class="campo">
+            <label for="cuota">Espacio en disco solicitado (GB)</label>
+            <input type="number" id="cuota" name="cuota" min="5" max="50" step="5" value="10" aria-describedby="ayuda-cuota" />
+            <p class="ayuda" id="ayuda-cuota">Entre 5 y 50 GB, de 5 en 5.</p>
+          </div>
+
+          <fieldset class="grupo">
+            <legend>Servicios que necesitas</legend>
+            <div class="opcion">
+              <input type="checkbox" id="srv-wifi" name="servicios" value="wifi" checked />
+              <label for="srv-wifi">Wifi del centro</label>
+            </div>
+            <div class="opcion">
+              <input type="checkbox" id="srv-vpn" name="servicios" value="vpn" />
+              <label for="srv-vpn">VPN para acceder desde casa</label>
+            </div>
+            <div class="opcion">
+              <input type="checkbox" id="srv-impresion" name="servicios" value="impresion" />
+              <label for="srv-impresion">Impresión</label>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend>Para terminar</legend>
+
+          <div class="campo">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" rows="4" maxlength="300" aria-describedby="ayuda-obs"></textarea>
+            <p class="ayuda" id="ayuda-obs">Opcional. Máximo 300 caracteres.</p>
+          </div>
+
+          <div class="opcion">
+            <input type="checkbox" id="normas" name="normas" value="acepto" required />
+            <label for="normas">Acepto las normas de uso de los equipos y la red del centro <span aria-hidden="true">*</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Solicitar el alta</button>
+      </form>
+    </main>
+  </body>
+</html>
