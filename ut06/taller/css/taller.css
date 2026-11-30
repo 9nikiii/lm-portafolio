@@ -1,0 +1,230 @@
+/* ==========================================================
+   Taller BiciRuta · Ejercicio de la UT6
+   Página de la UT2 con una hoja de estilos propia.
+
+   Contraste medido (AA: 4,5:1 para texto normal)
+   Texto #222222 sobre blanco ................ 15,9:1
+   Verde #152A1D sobre blanco ................ 15,2:1
+   Texto #222222 sobre crema #F4EAD8 ......... 13,3:1
+   Verde #152A1D sobre crema #F4EAD8 ......... 12,8:1
+   Crema #F4EAD8 sobre verde #152A1D ......... 12,8:1
+   Gris #595959 sobre blanco .................. 7,0:1
+   Naranja #E6945A sobre verde #152A1D ........ 6,3:1
+   Naranja oscuro #9C4A14 sobre blanco ........ 6,2:1
+   ========================================================== */
+
+/* ---------- Base: selector universal y de etiqueta ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 1rem;
+  line-height: 1.2;
+  color: #152a1d;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #152a1d;
+}
+
+/* ---------- Cabecera ---------- */
+header {
+  padding: 1.5rem 1rem;
+  color: #f4ead8;
+  background-color: #152a1d; /* el logo es naranja: necesita fondo oscuro */
+  text-align: center;
+}
+
+header h1 {
+  color: #e6945a;
+}
+
+/* Combinador hermano adyacente: el párrafo que sigue al h1 */
+h1 + p {
+  font-size: 1.25rem;
+}
+
+nav p {
+  margin-bottom: 0.5rem;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Combinador hijo */
+nav ul > li {
+  display: inline-block;
+  margin: 0.25rem;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #e6945a;
+  border-radius: 6px;
+  color: #f4ead8;
+  text-decoration: none;
+}
+
+/* ---------- Pseudoclases ---------- */
+a:hover {
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #152a1d;
+  background-color: #e6945a;
+}
+
+a:focus-visible {
+  outline: 3px solid #9c4a14;
+  outline-offset: 3px;
+}
+
+nav a:focus-visible,
+footer a:focus-visible {
+  outline-color: #f4ead8;
+}
+
+/* ---------- Contenido centrado con ancho máximo ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid #c9bfa9;
+  border-radius: 10px;
+}
+
+figure {
+  margin: 1rem 0 0;
+}
+
+figcaption {
+  color: #595959;
+  font-size: 0.875rem;
+}
+
+main li {
+  margin-bottom: 0.5rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+}
+
+/* El último dd no necesita margen inferior */
+dd:last-of-type {
+  margin-bottom: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- Id y atributos ---------- */
+#contacto {
+  border: 3px solid #e6945a;
+  background-color: #f4ead8;
+}
+
+/* Enlaces externos: flecha después del texto */
+a[href^="http"]::after {
+  content: "\a0\2197";
+}
+
+/* El teléfono destaca sobre el resto de enlaces */
+a[href^="tel:"] {
+  font-weight: 700;
+}
+
+/* ---------- Demostración de especificidad ----------
+   Tres reglas compiten por el color de los precios de la lista:
+
+   1) #servicios .precio   (1,1,0)  naranja oscuro  <- GANA
+   2) section li .precio   (0,1,2)  verde
+   3) .precio              (0,1,0)  gris
+
+   Gana la 1 aunque está escrita la primera: el orden de aparición
+   solo decide cuando la especificidad es igual. Se compara de
+   izquierda a derecha, y un id (1,x,x) gana a cualquier número
+   de clases y etiquetas (0,x,x).
+   - Si se comenta la 1, los precios salen en verde (gana la 2).
+   - Si se comentan la 1 y la 2, salen en gris (gana la 3). */
+#servicios .precio {
+  color: #9c4a14;
+}
+
+section li .precio {
+  color: #152a1d;
+}
+
+.precio {
+  color: #595959;
+  font-weight: 700;
+}
+
+/* ---------- Pie ---------- */
+footer {
+  padding: 1.5rem 1rem;
+  background-color: #152a1d;
+  text-align: center;
+}
+
+footer p {
+  margin-bottom: 0;
+}
+
+footer a {
+  color: #f4ead8;
+}

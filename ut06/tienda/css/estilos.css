@@ -1,0 +1,236 @@
+/* ==========================================================
+   BiciRuta · Hoja de estilos de la tienda (UT6)
+
+   Paleta y contraste (AA: 4,5:1 texto normal, 3:1 texto grande)
+   Texto #222222 sobre blanco ................ 15,9:1
+   Verde #152A1D sobre blanco ................ 15,2:1
+   Crema #F4EAD8 sobre verde #152A1D ......... 12,8:1
+   Naranja #E6945A sobre verde #152A1D ........ 6,3:1
+   Naranja oscuro #9C4A14 sobre blanco ........ 6,2:1
+   Naranja oscuro #9C4A14 sobre #FBF6EC ....... 5,7:1
+   Gris #595959 sobre blanco .................. 7,0:1
+   Gris #595959 sobre #FBF6EC ................. 6,5:1
+   Naranja #E6945A sobre blanco ............... 2,4:1 (no vale para texto)
+   ========================================================== */
+
+/* ---------- Base y modelo de caja ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* respeta el tamaño de letra elegido en el navegador */
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+  color: #152a1d;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #152a1d;
+}
+
+a:focus-visible {
+  outline: 3px solid #152a1d;
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ---------- Cabecera y menú ---------- */
+.cabecera {
+  padding: 1rem;
+  background-color: #152a1d; /* el logo es naranja: necesita fondo oscuro */
+}
+
+.menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* S3 · Solo los li hijos directos del menú (0,1,1) */
+.menu > li {
+  display: inline-block;
+  margin-right: 1.5rem;
+}
+
+.menu a {
+  color: #f4ead8;
+}
+
+/* S2 · Enlace de la página actual (0,2,1): gana a .menu a (0,1,1) */
+.menu a[aria-current="page"] {
+  color: #e6945a;
+  font-weight: 600;
+}
+
+/* Sobre fondo verde, el contorno del foco tiene que ser claro */
+.menu a:focus-visible,
+.pie a:focus-visible {
+  outline-color: #e6945a;
+}
+
+/* S1 · Enlaces externos (0,1,2). \a0 es un espacio duro y \2197, la flecha */
+a[href^="http"]::after {
+  content: "\a0\2197";
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border-left: 8px solid #e6945a;
+  background-color: #f4ead8;
+}
+
+/* S4 · Párrafo que va justo después del h1 (0,0,2) */
+h1 + p {
+  font-size: 1.25rem;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid #152a1d;
+  border-radius: 6px;
+  color: #f4ead8;
+  background-color: #152a1d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* S8 · Ratón (0,2,0) y foco con el teclado (0,2,0) */
+.boton:hover {
+  color: #152a1d;
+  background-color: #e6945a;
+}
+
+.boton:focus-visible {
+  outline: 3px solid #9c4a14;
+  outline-offset: 3px;
+}
+
+/* ---------- Catálogo y tarjetas ---------- */
+.catalogo {
+  text-align: center; /* centra las tarjetas, que son inline-block */
+}
+
+.producto {
+  display: inline-block;
+  width: 250px; /* con border-box incluye el padding y el borde */
+  margin: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #c9bfa9;
+  border-radius: 10px;
+  background-color: #ffffff;
+  text-align: left;
+  vertical-align: top; /* alinea las tarjetas por arriba */
+}
+
+/* S5 · Tarjetas pares (0,2,0): gana al fondo blanco de .producto (0,1,0) */
+.producto:nth-of-type(even) {
+  background-color: #fbf6ec;
+}
+
+/* S6 · Tarjetas en oferta (0,2,0) y su etiqueta (0,2,1) */
+.producto.oferta {
+  border-color: #e6945a;
+}
+
+.producto.oferta::before {
+  content: "OFERTA";
+  display: block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  color: #152a1d;
+  background-color: #e6945a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.precio {
+  color: #152a1d;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* (0,2,0): gana a .precio (0,1,0) sin forzar la cascada */
+.oferta .precio {
+  color: #9c4a14;
+}
+
+/* S7 · Precio antiguo (0,1,1). La regla apunta al propio del, así que
+   gana al color que heredaría de .oferta .precio */
+.precio del {
+  color: #595959;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* ---------- Aviso y pie ---------- */
+.aviso {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 2px solid #152a1d;
+  border-radius: 10px;
+}
+
+.aviso p,
+.pie p {
+  margin-bottom: 0;
+}
+
+.pie {
+  padding: 1.5rem 1rem;
+  color: #f4ead8;
+  background-color: #152a1d;
+  text-align: center;
+}
+
+.pie a {
+  color: #f4ead8;
+}

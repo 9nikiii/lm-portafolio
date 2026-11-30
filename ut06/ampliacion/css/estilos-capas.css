@@ -1,0 +1,244 @@
+/* ==========================================================
+   BiciRuta · Ampliación de la UT6: @layer y anidamiento nativo
+
+   El orden de la línea siguiente decide quién gana: una capa
+   posterior gana a una anterior, sea cual sea la especificidad.
+   Dentro de una misma capa se siguen comparando la especificidad
+   y el orden de aparición.
+   ========================================================== */
+@layer base, componentes, utilidades;
+
+@layer base {
+  /* ---------- Base y modelo de caja ---------- */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 100%; /* respeta el tamaño de letra elegido en el navegador */
+  }
+
+  body {
+    margin: 0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #222222;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0 0 0.75rem;
+    line-height: 1.2;
+    color: #152a1d;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: #152a1d;
+  }
+
+  a:focus-visible {
+    outline: 3px solid #152a1d;
+    outline-offset: 3px;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+}
+
+@layer componentes {
+  /* ---------- Cabecera y menú ---------- */
+  .cabecera {
+    padding: 1rem;
+    background-color: #152a1d; /* el logo es naranja: necesita fondo oscuro */
+  }
+
+  .menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* S3 · Solo los li hijos directos del menú (0,1,1) */
+  .menu > li {
+    display: inline-block;
+    margin-right: 1.5rem;
+  }
+
+  .menu a {
+    color: #f4ead8;
+  }
+
+  /* S2 · Enlace de la página actual (0,2,1): gana a .menu a (0,1,1) */
+  .menu a[aria-current="page"] {
+    color: #e6945a;
+    font-weight: 600;
+  }
+
+  /* Sobre fondo verde, el contorno del foco tiene que ser claro */
+  .menu a:focus-visible,
+  .pie a:focus-visible {
+    outline-color: #e6945a;
+  }
+
+  /* S1 · Enlaces externos (0,1,2). \a0 es un espacio duro y \2197, la flecha */
+  a[href^="http"]::after {
+    content: "\a0\2197";
+  }
+
+  /* ---------- Portada ---------- */
+  .portada {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-left: 8px solid #e6945a;
+    background-color: #f4ead8;
+  }
+
+  /* S4 · Párrafo que va justo después del h1 (0,0,2) */
+  h1 + p {
+    font-size: 1.25rem;
+  }
+
+  /* ---------- Botones ---------- */
+  .boton {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 2px solid #152a1d;
+    border-radius: 6px;
+    color: #f4ead8;
+    background-color: #152a1d;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* S8 · Ratón (0,2,0) y foco con el teclado (0,2,0) */
+  .boton:hover {
+    color: #152a1d;
+    background-color: #e6945a;
+  }
+
+  .boton:focus-visible {
+    outline: 3px solid #9c4a14;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Catálogo y tarjetas (anidamiento nativo) ---------- */
+  .catalogo {
+    text-align: center;
+  }
+
+  .producto {
+    display: inline-block;
+    width: 250px;
+    margin: 0.75rem;
+    padding: 1rem;
+    border: 1px solid #c9bfa9;
+    border-radius: 10px;
+    background-color: #ffffff;
+    text-align: left;
+    vertical-align: top;
+
+    & h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    & .precio {
+      color: #152a1d;
+      font-size: 1.25rem;
+      font-weight: 700;
+
+      & del {
+        color: #595959;
+        font-size: 0.875rem;
+        font-weight: 400;
+      }
+    }
+
+    &:nth-of-type(even) {
+      background-color: #fbf6ec;
+    }
+
+    &.oferta {
+      border-color: #e6945a;
+
+      &::before {
+        content: "OFERTA";
+        display: block;
+        margin-bottom: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        color: #152a1d;
+        background-color: #e6945a;
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-align: center;
+      }
+    }
+  }
+
+  /* DEMOSTRACIÓN · Regla muy específica (1,3,0) de la capa componentes.
+     Pierde contra .texto-verde (0,1,0) porque utilidades es una capa posterior. */
+  #catalogo .producto.oferta .precio {
+    color: #9c4a14;
+  }
+
+  /* ---------- Aviso y pie ---------- */
+  .aviso {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 2px solid #152a1d;
+    border-radius: 10px;
+  }
+
+  .aviso p,
+  .pie p {
+    margin-bottom: 0;
+  }
+
+  .pie {
+    padding: 1.5rem 1rem;
+    color: #f4ead8;
+    background-color: #152a1d;
+    text-align: center;
+  }
+
+  .pie a {
+    color: #f4ead8;
+  }
+}
+
+@layer utilidades {
+  /* DEMOSTRACIÓN · (0,1,0) gana a (1,3,0) de la capa componentes:
+     el precio de la M300 sale verde y el del casco, naranja oscuro. */
+  .texto-verde {
+    color: #152a1d;
+  }
+}
