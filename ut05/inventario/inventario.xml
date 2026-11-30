@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Inventario de los equipos de red del aula (Fase 5 · ejercicio de la unidad).
+     Valida contra inventario.xsd. -->
+<inventario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="inventario.xsd"
+            aula="A1" centro="CFGS ASIR" actualizado="2026-11-27">
+
+  <equipo id="EQ-01" tipo="router" estado="activo">
+    <nombre>router-aula-a1</nombre>
+    <marca>MikroTik</marca>
+    <modelo>hEX RB750Gr3</modelo>
+    <red>
+      <ip>192.168.10.1</ip>
+      <mac>4C:5E:0C:12:A0:01</mac>
+    </red>
+    <ubicacion rack="R1" unidad="1">Armario de comunicaciones del aula</ubicacion>
+    <fechaCompra>2023-09-12</fechaCompra>
+    <puertos>5</puertos>
+  </equipo>
+
+  <equipo id="EQ-02" tipo="switch" estado="activo">
+    <nombre>sw-aula-a1</nombre>
+    <marca>TP-Link</marca>
+    <modelo>TL-SG1024DE</modelo>
+    <red>
+      <ip>192.168.10.2</ip>
+      <mac>50:C7:BF:3A:11:02</mac>
+    </red>
+    <ubicacion rack="R1" unidad="2">Armario de comunicaciones del aula</ubicacion>
+    <fechaCompra>2023-09-12</fechaCompra>
+    <puertos>24</puertos>
+  </equipo>
+
+  <equipo id="EQ-03" tipo="punto-acceso" estado="activo">
+    <nombre>ap-aula-a1</nombre>
+    <marca>Ubiquiti</marca>
+    <modelo>UniFi U6 Lite</modelo>
+    <red>
+      <ip>192.168.10.3</ip>
+      <mac>74:83:C2:5B:7E:03</mac>
+    </red>
+    <ubicacion>Techo, centro del aula</ubicacion>
+    <fechaCompra>2024-02-20</fechaCompra>
+    <puertos>1</puertos>
+  </equipo>
+
+  <equipo id="EQ-04" tipo="servidor" estado="activo">
+    <nombre>srv-dc01</nombre>
+    <marca>Dell</marca>
+    <modelo>PowerEdge T150</modelo>
+    <red>
+      <ip>192.168.10.10</ip>
+      <mac>B0:7B:25:C4:9D:10</mac>
+    </red>
+    <ubicacion>Mesa del profesor</ubicacion>
+    <fechaCompra>2024-09-05</fechaCompra>
+    <puertos>2</puertos>
+    <notas><![CDATA[Controlador de dominio & DNS del aula (no apagar < 18:00)]]></notas>
+  </equipo>
+
+  <equipo id="EQ-05" tipo="servidor" estado="mantenimiento">
+    <nombre>srv-nas01</nombre>
+    <marca>Synology</marca>
+    <modelo>DS224+</modelo>
+    <red>
+      <ip>192.168.10.11</ip>
+      <mac>00:11:32:AB:CD:11</mac>
+    </red>
+    <ubicacion rack="R1" unidad="4">Armario de comunicaciones del aula</ubicacion>
+    <fechaCompra>2025-01-15</fechaCompra>
+    <puertos>2</puertos>
+  </equipo>
+
+  <equipo id="EQ-06" tipo="impresora" estado="activo">
+    <nombre>imp-aula-a1</nombre>
+    <marca>HP</marca>
+    <modelo>LaserJet Pro M404dn</modelo>
+    <red>
+      <ip>192.168.10.20</ip>
+      <mac>9C:7B:EF:44:20:20</mac>
+    </red>
+    <ubicacion>Junto a la puerta</ubicacion>
+    <fechaCompra>2022-10-03</fechaCompra>
+    <puertos>1</puertos>
+  </equipo>
+
+</inventario>

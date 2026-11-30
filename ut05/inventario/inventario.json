@@ -1,0 +1,80 @@
+{
+  "aula": "A1",
+  "centro": "CFGS ASIR",
+  "actualizado": "2026-11-27",
+  "equipos": [
+    {
+      "id": "EQ-01",
+      "tipo": "router",
+      "estado": "activo",
+      "nombre": "router-aula-a1",
+      "marca": "MikroTik",
+      "modelo": "hEX RB750Gr3",
+      "red": { "ip": "192.168.10.1", "mac": "4C:5E:0C:12:A0:01" },
+      "ubicacion": { "descripcion": "Armario de comunicaciones del aula", "rack": "R1", "unidad": 1 },
+      "fechaCompra": "2023-09-12",
+      "puertos": 5
+    },
+    {
+      "id": "EQ-02",
+      "tipo": "switch",
+      "estado": "activo",
+      "nombre": "sw-aula-a1",
+      "marca": "TP-Link",
+      "modelo": "TL-SG1024DE",
+      "red": { "ip": "192.168.10.2", "mac": "50:C7:BF:3A:11:02" },
+      "ubicacion": { "descripcion": "Armario de comunicaciones del aula", "rack": "R1", "unidad": 2 },
+      "fechaCompra": "2023-09-12",
+      "puertos": 24
+    },
+    {
+      "id": "EQ-03",
+      "tipo": "punto-acceso",
+      "estado": "activo",
+      "nombre": "ap-aula-a1",
+      "marca": "Ubiquiti",
+      "modelo": "UniFi U6 Lite",
+      "red": { "ip": "192.168.10.3", "mac": "74:83:C2:5B:7E:03" },
+      "ubicacion": { "descripcion": "Techo, centro del aula" },
+      "fechaCompra": "2024-02-20",
+      "puertos": 1
+    },
+    {
+      "id": "EQ-04",
+      "tipo": "servidor",
+      "estado": "activo",
+      "nombre": "srv-dc01",
+      "marca": "Dell",
+      "modelo": "PowerEdge T150",
+      "red": { "ip": "192.168.10.10", "mac": "B0:7B:25:C4:9D:10" },
+      "ubicacion": { "descripcion": "Mesa del profesor" },
+      "fechaCompra": "2024-09-05",
+      "puertos": 2,
+      "notas": "Controlador de dominio & DNS del aula (no apagar < 18:00)"
+    },
+    {
+      "id": "EQ-05",
+      "tipo": "servidor",
+      "estado": "mantenimiento",
+      "nombre": "srv-nas01",
+      "marca": "Synology",
+      "modelo": "DS224+",
+      "red": { "ip": "192.168.10.11", "mac": "00:11:32:AB:CD:11" },
+      "ubicacion": { "descripcion": "Armario de comunicaciones del aula", "rack": "R1", "unidad": 4 },
+      "fechaCompra": "2025-01-15",
+      "puertos": 2
+    },
+    {
+      "id": "EQ-06",
+      "tipo": "impresora",
+      "estado": "activo",
+      "nombre": "imp-aula-a1",
+      "marca": "HP",
+      "modelo": "LaserJet Pro M404dn",
+      "red": { "ip": "192.168.10.20", "mac": "9C:7B:EF:44:20:20" },
+      "ubicacion": { "descripcion": "Junto a la puerta" },
+      "fechaCompra": "2022-10-03",
+      "puertos": 1
+    }
+  ]
+}
